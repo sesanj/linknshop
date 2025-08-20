@@ -1,0 +1,19 @@
+.store {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  height: 100vh;
+
+  .sideBar {
+    max-width: 300px;
+    width: 100%;
+    background-color: blue;
+  }
+
+  .content {
+    max-width: 900px;
+    width: 100%;
+    background-color: red;
+  }
+}
