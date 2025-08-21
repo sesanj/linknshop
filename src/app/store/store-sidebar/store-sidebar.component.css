@@ -1,0 +1,102 @@
+.container {
+  padding: 0px 20px 0px 0px;
+  font-size: 14px;
+  color: #323236;
+}
+
+.logo img {
+  width: 200px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 40px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  div:hover {
+    background-color: #f7f7f7;
+  }
+}
+
+svg {
+  width: 24px;
+  color: #f43b5d;
+  fill: none;
+  stroke-width: 1px;
+  stroke: #434949;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 100px;
+  padding: 12px;
+
+  div {
+    display: flex;
+    align-items: center;
+    padding: 8px 0px;
+    gap: 5px;
+    font-size: 12px;
+    color: black;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+
+    &:hover {
+      color: #f43b5d;
+
+      svg {
+        stroke: #f43b5d;
+      }
+    }
+
+    svg {
+      width: 18px;
+      stroke-width: 1.5px;
+      transition: 0.2s ease-in-out;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: #f43b5d;
+    color: white;
+    font-size: 12px;
+    width: fit-content;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    margin-top: 20px;
+
+    &:hover {
+      background-color: #f0607a;
+      transform: scale(0.98);
+    }
+  }
+}
+
+.activeSvg {
+  background-color: #f7f7f7;
+
+  svg {
+    fill: #f43b5d;
+    stroke: #f43b5d;
+  }
+
+  p {
+    color: #f43b5d;
+    font-weight: 600;
+  }
+}

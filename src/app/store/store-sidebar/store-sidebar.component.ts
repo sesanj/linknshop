@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, Input, input } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-store-sidebar',
   standalone: true,
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './store-sidebar.component.html',
-  styleUrl: './store-sidebar.component.css'
+  styleUrl: './store-sidebar.component.css',
 })
 export class StoreSidebarComponent {
+  activeNav: String = '';
 
+  constructor(private route: ActivatedRoute) {}
 }
