@@ -3,7 +3,7 @@
   max-width: 1200px;
   margin: auto;
   display: flex;
-  height: 100vh;
+  /* height: 100vh; */
 
   .sideBar {
     width: 300px;
@@ -17,10 +17,6 @@
     position: relative;
     left: 300px;
     box-sizing: content-box;
-
-    .storeInfo {
-      /* padding: 60px 20px; */
-    }
   }
 }
 
