@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { StoreComponent } from './store/store.component';
 import { StoreFrontComponent } from './store/store-front/store-front.component';
 import { ProductPageComponent } from './product-page/product-page.component';
-import { StoreReviewsComponent } from './store-reviews/store-reviews.component';
+import { StoreReviewsComponent } from './store/store-reviews/store-reviews.component';
 import { CartComponent } from './store/cart/cart.component';
 
 export const routes: Routes = [

@@ -6,14 +6,33 @@
   height: 100vh;
 
   .sideBar {
-    max-width: 300px;
-    width: 100%;
+    width: 300px;
+    position: fixed;
   }
 
   .content {
-    max-width: 900px;
-    width: 100%;
+    width: 900px;
     border-right: solid 1px #f2f2f2;
     border-left: solid 1px #f2f2f2;
+    position: relative;
+    left: 300px;
+    box-sizing: content-box;
+
+    .storeInfo {
+      /* padding: 60px 20px; */
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .store {
+    .sideBar {
+      width: 25%;
+    }
+
+    .content {
+      width: 75%;
+      left: 25%;
+    }
   }
 }

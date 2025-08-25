@@ -1,5 +1,5 @@
-import { Component, Input, input } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -9,8 +9,4 @@ import { RouterLinkActive } from '@angular/router';
   templateUrl: './store-sidebar.component.html',
   styleUrl: './store-sidebar.component.css',
 })
-export class StoreSidebarComponent {
-  activeNav: String = '';
-
-  constructor(private route: ActivatedRoute) {}
-}
+export class StoreSidebarComponent {}

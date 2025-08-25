@@ -2,6 +2,8 @@
   padding: 0px 20px 0px 0px;
   font-size: 14px;
   color: #323236;
+  background-color: white;
+  height: 100vh;
 }
 
 .logo img {
@@ -87,7 +89,7 @@ svg {
   }
 }
 
-.activeSvg {
+.activeNav {
   background-color: #f7f7f7;
 
   svg {
