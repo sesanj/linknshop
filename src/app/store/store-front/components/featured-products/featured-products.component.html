@@ -1,0 +1,12 @@
+<div class="featuredProducts">
+  <div class="title">
+    <p>Featured Products</p>
+  </div>
+  <div class="products">
+    @for(product of allProducts; track $index){
+    <app-product [product]="product"></app-product>
+    }
+
+  </div>
+
+</div>

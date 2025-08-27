@@ -1,0 +1,19 @@
+<div class="product" routerLink="product">
+  @if(product.image){
+  <div class="image">
+    <img [src]="product.image[0].path" [alt]="product.image[0].alt">
+  </div>
+  }
+  <div class="info">
+    <h1>{{product.title}}</h1>
+    @if(product.discount){
+    <h3 class="discount"><span>{{product.price | currency: '₦' : 'symbol' : '1.0-0'}}</span>{{product.discount |
+      currency: '₦' : 'symbol'
+      : '1.0-0'}}</h3>
+
+    }@else {
+    <h3>{{product.price | currency: '₦' : 'symbol' : '1.0-0'}}</h3>
+
+    }
+  </div>
+</div>
