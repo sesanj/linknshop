@@ -1,12 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
+import { Product } from '../../Models/product.model';
+import { ProductServiceService } from '../../services/product-service.service';
+import { ProductInfoComponent } from './components/product-info/product-info.component';
 
 @Component({
   selector: 'app-product-page',
   standalone: true,
-  imports: [],
+  imports: [ProductInfoComponent],
   templateUrl: './product-page.component.html',
-  styleUrl: './product-page.component.css'
+  styleUrl: './product-page.component.css',
 })
 export class ProductPageComponent {
+  productService = inject(ProductServiceService);
+  product!: Product;
 
+  productID: string = '';
+
+  @Input() set productId(productId: string) {
+    this.productID = productId;
+    this.loadProduct();
+  }
+
+  loadProduct() {
+    this.product = this.productService.getProduct(this.productID);
+  }
 }

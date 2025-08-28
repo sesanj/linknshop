@@ -1,8 +1,9 @@
-import { Component, Input, input } from '@angular/core';
+import { Component, inject, Input, input, OnInit } from '@angular/core';
 import { AllProducts } from '../../../../Data/productData';
 import { Product } from '../../../../Models/product.model';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ProductServiceService } from '../../../../services/product-service.service';
 
 @Component({
   selector: 'app-product',

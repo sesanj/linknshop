@@ -12,7 +12,7 @@ export interface Image {
 }
 
 export interface Product {
-  product_id: number;
+  product_id: string;
   store_id: number;
   title: string;
   description?: string;
@@ -20,4 +20,6 @@ export interface Product {
   discount?: number;
   image?: Image[];
   tag?: Tag[];
+  sizes?: string[];
+  color?: string[];
 }

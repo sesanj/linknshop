@@ -1,4 +1,4 @@
-<div class="product" routerLink="product">
+<div class="product" [routerLink]="'product/' + product.product_id">
   @if(product.image){
   <div class="image">
     <img [src]="product.image[0].path" [alt]="product.image[0].alt">
