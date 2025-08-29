@@ -15,7 +15,7 @@ export class ProductInfoComponent {
 
   selection: string = '';
 
-  // deliveryInfo: {image: string, text: string}[] = [{image: '', text: ''}]
+  tags: string[] = ['Men', 'Shirt', 'Sweat Shirt', 'Long Sleeve'];
 
   selectSize(size: string) {
     this.selection = size;

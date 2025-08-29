@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="quantity">
+    <p>Quantity:</p>
+    <div>
+      <button class="minus" (click)="decrease()">-</button>
+      <input type="number" [(ngModel)]="quantity" [readOnly]="true">
+      <button class="plus" (click)="increase()">+</button>
+    </div>
+  </div>
+  <div class="buttons">
+    <button class="add-to-cart">Add to cart</button>
+    <button class="order-now">Order Now</button>
+  </div>
+</div>

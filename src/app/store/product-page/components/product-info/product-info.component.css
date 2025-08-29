@@ -164,14 +164,39 @@
   }
 }
 
-.delivery-info {
+h3 {
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.tags {
   margin-top: 40px;
 
-  h3 {
-    font-size: 15px;
-    font-weight: 400;
-    margin-bottom: 20px;
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    p {
+      font-size: 12px;
+      padding: 5px 14px;
+      background-color: #ededed;
+      font-weight: 300;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.2s ease-in-out;
+
+      &:hover {
+        background-color: #f43b5d;
+        color: white;
+      }
+    }
   }
+}
+
+.delivery-info {
+  margin-top: 40px;
 
   div {
     display: flex;
