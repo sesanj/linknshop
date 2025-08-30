@@ -1,0 +1,57 @@
+.container {
+  margin-top: 50px;
+  position: relative;
+
+  h1 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .products {
+    overflow: hidden;
+    div {
+      margin-top: 40px;
+      display: flex;
+      gap: 2.5%;
+      width: fit-content;
+      transition: 0.5s ease-in-out;
+
+      span {
+        width: 23%;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+.buttons {
+  button {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #f43b5d;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    top: 50%;
+
+    &:hover {
+      background-color: #f0667f;
+    }
+  }
+
+  button:first-child {
+    left: -12px;
+  }
+
+  button:nth-child(2) {
+    right: -10px;
+  }
+}
