@@ -9,6 +9,15 @@
   position: fixed;
   bottom: 0;
   width: 900px;
+  z-index: 10;
+}
+
+.reviews {
+  margin-top: 70px;
+}
+
+.related-products {
+  margin-top: 50px;
 }
 
 @media (max-width: 1200px) {
