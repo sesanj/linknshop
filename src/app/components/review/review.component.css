@@ -111,3 +111,74 @@
   color: white !important;
   transform: scale(0.95);
 }
+
+.filter-section {
+  margin-bottom: 50px;
+  p:first-child {
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      svg {
+        width: 22px;
+      }
+
+      .checkbox {
+        width: 20px;
+        height: 20px;
+      }
+
+      progress {
+        width: 85%;
+        height: 6px;
+        appearance: none;
+
+        /* Style for the empty background */
+        &::-webkit-progress-bar {
+          background-color: #d9d9d9; /* empty bar background */
+          border-radius: 8px;
+        }
+
+        /* Style for the filled part */
+        &::-webkit-progress-value {
+          background-color: #9d9d9d; /* filled bar color */
+          border-radius: 10px;
+        }
+      }
+
+      input + p,
+      p:last-child {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.activeFilter {
+  color: #f43b5d;
+  .checkbox {
+    accent-color: #f43b5d;
+  }
+
+  progress {
+    &::-webkit-progress-value {
+      background-color: #f43b5d !important;
+    }
+  }
+
+  svg {
+    fill: #f43b5d;
+  }
+}
