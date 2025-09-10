@@ -11,16 +11,4 @@ export class ProductServiceService {
   getProduct(productID: string): Product {
     return this.allProducts.find((product) => product.product_id == productID)!;
   }
-
-  // return this.selectedProduct;
-
-  // return this.allProducts.find((product) => {
-  //   product.product_id == productID;
-  // })!;
-
-  // selectProduct(product: Product) {
-  //   this.selectedProduct = product;
-  // }
-
-  constructor() {}
 }

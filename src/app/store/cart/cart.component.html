@@ -1,1 +1,23 @@
-<p>cart works!</p>
+<div class="container">
+  <div class="cart">
+    <input type="checkbox" [(ngModel)]="cartService.selectAll" (click)="selectAll()">
+    <p class="product">Product</p>
+    <p class="quantity">Quantity</p>
+    <p class="total">Sub Total</p>
+    <p class="remove">Remove</p>
+  </div>
+  @for(item of cartProducts; track $index){
+  <div class="products">
+    <app-cart-item [cartItem]="item"></app-cart-item>
+  </div>
+  }
+</div>
+<div class="cart-button">
+  <div class="call-to-action">
+    <div class="total-container">
+      <p>Total:</p>
+      <h1>{{cartTotal | currency: '₦ ' : 'symbol' : '1.0-0'}}</h1>
+    </div>
+    <button class="checkout">Checkout</button>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+.container {
+  display: flex;
+  align-items: center;
+  /* cursor: pointer; */
+  background-color: #f7f7f7;
+  padding: 20px;
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  gap: 12px;
+
+  img {
+    width: 60px;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 12px;
+    font-weight: 300;
+    color: grey;
+  }
+
+  span {
+    color: black;
+    font-weight: 400;
+    margin-right: 20px;
+  }
+}
+
+.quantity {
+  width: 20%;
+  div {
+    width: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ededed;
+    border-radius: 50px;
+
+    p {
+      font-size: 12px;
+    }
+
+    span {
+      font-size: 16px;
+      padding: 4px 12px;
+    }
+  }
+}
+
+.total {
+  width: 15%;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 10px;
+    font-weight: 300;
+  }
+}
+
+.remove {
+  width: 10%;
+
+  img {
+    width: 20px;
+    float: right;
+  }
+}
+
+.checkbox {
+  width: fit-content;
+  margin-right: 20px;
+  .custom-checkbox input {
+    display: none;
+  }
+}
+
+/* Create a custom checkmark box */
+.custom-checkbox .checkmark {
+  display: inline-block;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(190, 190, 190);
+  border-radius: 4px;
+  transition: 0.2s ease-in-out;
+}
+
+/* Style when checked */
+.custom-checkbox input:checked + .checkmark {
+  background: #f43b5d;
+  border-color: #f43b5d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Add a checkmark symbol */
+.custom-checkbox input:checked + .checkmark::after {
+  content: "";
+  width: 30%;
+  height: 60%;
+  margin-top: -3px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(40deg);
+}
+
+.unselected {
+  background-color: white;
+
+  .product-info,
+  .remove,
+  .total,
+  .quantity {
+    opacity: 0.4;
+  }
+}
