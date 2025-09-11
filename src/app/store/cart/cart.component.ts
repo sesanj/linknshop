@@ -5,17 +5,18 @@ import { AllCartProducts } from '../../Data/cartData';
 import { FormsModule } from '@angular/forms';
 import { CartServiceService } from '../../services/cart-service.service';
 import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CartItemComponent, FormsModule, CurrencyPipe],
+  imports: [CartItemComponent, FormsModule, CurrencyPipe, RouterLink],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css',
 })
 export class CartComponent {
-  cartProducts: CartProduct[] = AllCartProducts;
   cartService = inject(CartServiceService);
+  cartProducts: CartProduct[] = this.cartService.cartitems;
 
   selected: boolean = true;
 

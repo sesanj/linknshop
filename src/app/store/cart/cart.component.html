@@ -18,6 +18,6 @@
       <p>Total:</p>
       <h1>{{cartTotal | currency: '₦ ' : 'symbol' : '1.0-0'}}</h1>
     </div>
-    <button class="checkout">Checkout</button>
+    <button class="checkout" [routerLink]="'/store/checkout'">Checkout</button>
   </div>
 </div>

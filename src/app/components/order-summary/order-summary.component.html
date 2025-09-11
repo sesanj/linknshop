@@ -1,0 +1,25 @@
+<div class="order-summary">
+  <div class="header">
+    <p class="items">Items</p>
+    <p class="price">Price</p>
+    <p class="qty">Qty</p>
+  </div>
+  @for(cartItem of cartItem; track $index){
+  <div class="container">
+    <div class="product-info">
+      <img [src]="'products/' + cartItem.image" alt="product image">
+      <div>
+        <h1>{{cartItem.title}}</h1>
+        <p>Color: <span>{{cartItem.color}}</span> Size: <span>{{cartItem.size}}</span></p>
+      </div>
+    </div>
+    <div class="total">
+      <h3>{{cartItem.price | currency: '₦' : 'symbol' : '1.0-0' }}</h3>
+    </div>
+    <div class="quantity">
+      <p>{{cartItem.quantity}}</p>
+    </div>
+  </div>
+
+  }
+</div>

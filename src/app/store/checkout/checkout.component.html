@@ -1,0 +1,14 @@
+<div class="checkout">
+  <div class="nav">
+    <app-checkout-nav [nav]="''"></app-checkout-nav>
+  </div>
+  <div class="flow">
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+    <div class="order-summary">
+      <app-order-summary [cartItem]="cart"></app-order-summary>
+    </div>
+  </div>
+
+</div>
