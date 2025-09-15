@@ -6,21 +6,26 @@
 
 .nav {
   padding-top: 100px;
-  padding-bottom: 20px;
   background-color: #f6f6f6;
+  padding-bottom: 40px;
   position: sticky;
   top: 0px;
 }
 
 .flow {
   display: flex;
-  margin-top: 50px;
+  gap: 20px;
 }
 
 .content {
   width: 60%;
 }
+
 .order-summary {
   width: 40%;
-  /* background-color: rgb(196, 196, 196); */
+
+  div {
+    position: sticky;
+    top: 250px;
+  }
 }

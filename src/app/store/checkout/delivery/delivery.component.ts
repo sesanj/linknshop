@@ -5,8 +5,12 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './delivery.component.html',
-  styleUrl: './delivery.component.css'
+  styleUrl: './delivery.component.css',
 })
 export class DeliveryComponent {
+  selectedPayment: string = 'bank';
 
+  selectPayment(paymentMethod: string) {
+    this.selectedPayment = paymentMethod;
+  }
 }
