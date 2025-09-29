@@ -7,7 +7,7 @@
   @for(cartItem of cartItem; track $index){
   <div class="container">
     <div class="product-info">
-      <img [src]="'products/' + cartItem.image" alt="product image">
+      <img [src]="cartItem.image" alt="product image">
       <div>
         <h1>{{cartItem.title}}</h1>
         <p>Color: <span>{{cartItem.color}}</span> Size: <span>{{cartItem.size}}</span></p>
@@ -22,4 +22,31 @@
   </div>
 
   }
+</div>
+<div class="cta">
+  <div class="price">
+    <p>Product Total: <span>₦25,000</span></p>
+    <p>Delivery Fee: <span>₦4,500</span></p>
+    <p>Discount Applied: <span>₦5,000</span></p>
+  </div>
+  <div class="sub-total">
+    <p>Total: <span>₦55,000</span></p>
+  </div>
+
+  @if(button == "Review"){
+  <button (click)="reviewOrder()">Review Your Order</button>
+
+  }@else if(button == "Pay"){
+  <div class="pay-now">
+    <button (click)="payNow()">Pay Now
+      <div>
+        <img src="checkout/secureLock.svg" alt="">
+        <p>Secured Payment</p>
+      </div>
+
+    </button>
+  </div>
+
+  }
+
 </div>

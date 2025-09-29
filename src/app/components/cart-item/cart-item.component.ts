@@ -17,11 +17,17 @@ export class CartItemComponent {
   select() {
     if (this.cartItem.selected == true) {
       this.cartItem.selected = false;
+      console.log(this.cartService.cartitems);
+      this.cartService.saveToLocalStorage();
+
       this.cartService.unselectItem();
     } else {
       this.cartItem.selected = true;
+      this.cartService.saveToLocalStorage();
     }
+  }
 
-    // console.log('Checked: ', this.cartItem.selected);
+  removeProduct(product: CartProduct) {
+    this.cartService.removeFromCart(product);
   }
 }

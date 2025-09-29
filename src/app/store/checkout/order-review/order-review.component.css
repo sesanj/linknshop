@@ -1,5 +1,10 @@
-.header {
-  margin-bottom: 50px;
+.order-review {
+  background-color: #f6f6f6;
+  min-height: 100vh;
+}
+
+/* .header {
+  margin: 50px 0px;
   text-align: center;
 
   h1 {
@@ -11,6 +16,26 @@
   p {
     font-size: 14px;
     font-weight: 350;
+  }
+} */
+
+.main {
+  padding: 0px 20px 50px 20px;
+  margin-top: 50px;
+  display: flex;
+  gap: 20px;
+
+  .review {
+    width: 60%;
+  }
+
+  .summary {
+    width: 40%;
+
+    div {
+      position: sticky;
+      top: 80px;
+    }
   }
 }
 

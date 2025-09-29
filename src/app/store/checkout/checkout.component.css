@@ -1,31 +1,7 @@
 .checkout {
-  padding: 0px 20px 100px 20px;
-  background-color: #f6f6f6;
   min-height: 100vh;
 }
 
-.nav {
-  padding-top: 100px;
-  background-color: #f6f6f6;
-  padding-bottom: 40px;
-  position: sticky;
-  top: 0px;
-}
-
-.flow {
-  display: flex;
-  gap: 20px;
-}
-
 .content {
-  width: 60%;
-}
-
-.order-summary {
-  width: 40%;
-
-  div {
-    position: sticky;
-    top: 250px;
-  }
+  width: 100%;
 }

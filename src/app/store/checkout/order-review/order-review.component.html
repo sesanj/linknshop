@@ -1,48 +1,61 @@
 <div class="order-review">
-  <div class="header">
+  <div class="nav">
+    <app-checkout-nav [nav]="'review'"></app-checkout-nav>
+  </div>
+  <!-- <div class="header">
     <h1>Final Review</h1>
     <p>Please confirm your details and order before making payment</p>
-  </div>
-  <div class="container">
-    <div class="title">
-      <h1>Delivery Information</h1>
-      <div>
-        <p>Edit</p>
-        <img src="checkout/edit.svg" alt="edit icon">
+  </div> -->
+  <div class="main">
+    <div class="review">
+      <div class="container">
+        <div class="title">
+          <h1>Delivery Information</h1>
+          <div>
+            <p>Edit</p>
+            <img src="checkout/edit.svg" alt="edit icon">
+          </div>
+        </div>
+        <div class="content">
+          <p><span>Full Name</span>Michael Adewale</p>
+          <div class="contact">
+            <p><span>Email Address</span>Michaela&commat;gmail.com</p>
+            <p><span>Phone Number</span>08074372649</p>
+          </div>
+          <p><span>Delivery Address</span>763 Ajah street off Lekki Phase 1, Ijeja, Lagos</p>
+          <p><span>Note</span>Please give me a call when you get here</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="title">
+          <h1>Payment Method</h1>
+          <div>
+            <p>Edit</p>
+            <img src="checkout/edit.svg" alt="edit icon">
+          </div>
+        </div>
+        <div class="payment">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-landmark-icon lucide-landmark">
+            <path d="M10 18v-7" />
+            <path
+              d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" />
+            <path d="M14 18v-7" />
+            <path d="M18 18v-7" />
+            <path d="M3 22h18" />
+            <path d="M6 18v-7" />
+          </svg>
+          <div>
+            <h3>Bank Transfer</h3>
+            <p>Receive bank details to pay with direct transfer</p>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="content">
-      <p><span>Full Name</span>Michael Adewale</p>
-      <div class="contact">
-        <p><span>Email Address</span>Michaela&commat;gmail.com</p>
-        <p><span>Phone Number</span>08074372649</p>
-      </div>
-      <p><span>Delivery Address</span>763 Ajah street off Lekki Phase 1, Ijeja, Lagos</p>
-      <p><span>Note</span>Please give me a call when you get here</p>
-    </div>
-  </div>
-  <div class="container">
-    <div class="title">
-      <h1>Payment Method</h1>
+    <div class="summary">
       <div>
-        <p>Edit</p>
-        <img src="checkout/edit.svg" alt="edit icon">
-      </div>
-    </div>
-    <div class="payment">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark-icon lucide-landmark">
-        <path d="M10 18v-7" />
-        <path
-          d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" />
-        <path d="M14 18v-7" />
-        <path d="M18 18v-7" />
-        <path d="M3 22h18" />
-        <path d="M6 18v-7" />
-      </svg>
-      <div>
-        <h3>Bank Transfer</h3>
-        <p>Receive bank details to pay with direct transfer</p>
+        <app-order-summary [cartItem]="cart" [button]="'Pay'"></app-order-summary>
       </div>
     </div>
   </div>

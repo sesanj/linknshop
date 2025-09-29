@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Product } from '../../../../Models/product.model';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ValueChangeEvent } from '@angular/forms';
 import { CurrencyPipe } from '@angular/common';
+import { ProductServiceService } from '../../../../services/product-service.service';
 
 @Component({
   selector: 'app-product-info',
@@ -12,12 +13,20 @@ import { CurrencyPipe } from '@angular/common';
 })
 export class ProductInfoComponent {
   @Input({ required: true }) product!: Product;
+  productService = inject(ProductServiceService);
 
-  selection: string = '';
+  selectedSize: string = '';
+  selectedColor: string = 'Here';
 
   tags: string[] = ['Men', 'Shirt', 'Sweat Shirt', 'Long Sleeve'];
 
   selectSize(size: string) {
-    this.selection = size;
+    this.selectedSize = size;
+    this.productService.setSize(size);
+  }
+
+  selectColor(value: Event) {
+    this.selectedColor = (value.target as HTMLSelectElement).value;
+    this.productService.setColor(this.selectedColor);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-checkout-nav',
@@ -7,12 +7,12 @@ import { Component, Input } from '@angular/core';
   templateUrl: './checkout-nav.component.html',
   styleUrl: './checkout-nav.component.css',
 })
-export class CheckoutNavComponent {
+export class CheckoutNavComponent implements OnInit {
   activeNav: number = 1;
 
   @Input({ required: true }) nav: string = '';
 
-  constructor() {
+  ngOnInit() {
     switch (this.nav) {
       case 'delivery':
         this.activeNav = 1;
@@ -25,6 +25,7 @@ export class CheckoutNavComponent {
         break;
       case 'completed':
         this.activeNav = 4;
+        console.log('In Here');
         break;
       default:
         this.activeNav = 1;

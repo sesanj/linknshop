@@ -3,9 +3,11 @@ export interface CartLocalStorage {
   quantity: number;
   size?: string;
   color?: string;
+  selected: boolean;
 }
 
 export interface CartProduct {
+  product_id: string;
   title: string;
   quantity: number;
   price: number;

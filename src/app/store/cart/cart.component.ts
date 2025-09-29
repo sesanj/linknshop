@@ -21,11 +21,7 @@ export class CartComponent {
   selected: boolean = true;
 
   selectAll() {
-    if (this.cartService.selectAll) {
-      this.cartProducts.forEach((item) => (item.selected = false));
-    } else {
-      this.cartProducts.forEach((item) => (item.selected = true));
-    }
+    this.cartService.selectAllProducts();
   }
 
   get cartTotal() {

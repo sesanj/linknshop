@@ -2,12 +2,34 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  background-color: #f6f6f6;
+}
+
+.content {
+  padding: 0px 20px 50px 20px;
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+
+  .form {
+    width: 60%;
+  }
+
+  .summary {
+    width: 40%;
+
+    div {
+      position: sticky;
+      top: 80px;
+    }
+  }
 }
 
 .background {
   background-color: white;
   border-radius: 10px;
   padding: 20px;
+  margin-bottom: 30px;
   /* box-shadow: 0px 0px 6px 6px rgba(0, 0, 0, 0.017); */
 
   h1 {

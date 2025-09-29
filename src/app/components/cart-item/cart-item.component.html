@@ -6,7 +6,7 @@
     </label>
   </div>
   <div class="product-info">
-    <img [src]="'products/' + cartItem.image" alt="product image">
+    <img [src]="cartItem.image" alt="product image">
     <div>
       <h1>{{cartItem.title}}</h1>
       <p>Color: <span>{{cartItem.color}}</span> Size: <span>{{cartItem.size}}</span></p>
@@ -23,6 +23,6 @@
       cartItem.quantity | currency: '₦' : 'symbol' : '1.0-0' }}</p>
   </div>
   <div class="remove">
-    <img src="bin.svg" alt="bin icon">
+    <img src="bin.svg" alt="bin icon" (click)="removeProduct(cartItem)">
   </div>
 </div>

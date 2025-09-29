@@ -16,7 +16,8 @@
   <div class="call-to-action">
     <div class="total-container">
       <p>Total:</p>
-      <h1>{{cartTotal | currency: '₦ ' : 'symbol' : '1.0-0'}}</h1>
+      <h1>{{cartTotal < 1000 ? (cartTotal | currency: '₦ ' : 'symbol' : '1.2-2' ) : (cartTotal | currency: '₦ '
+          : 'symbol' : '1.0-0' )}}</h1>
     </div>
     <button class="checkout" [routerLink]="'/store/checkout'">Checkout</button>
   </div>

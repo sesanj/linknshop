@@ -2,6 +2,7 @@ import { CartProduct } from '../Models/cart.model';
 
 export const AllCartProducts: CartProduct[] = [
   {
+    product_id: '1',
     title: 'Blue Denim Jeans',
     quantity: 1,
     price: 6500,
@@ -11,6 +12,7 @@ export const AllCartProducts: CartProduct[] = [
     selected: true,
   },
   {
+    product_id: '2',
     title: 'Running Sneakers',
     quantity: 1,
     price: 22000,
@@ -20,6 +22,7 @@ export const AllCartProducts: CartProduct[] = [
     selected: true,
   },
   {
+    product_id: '3',
     title: 'Leather Handbag',
     quantity: 1,
     price: 9500,
@@ -28,6 +31,7 @@ export const AllCartProducts: CartProduct[] = [
     selected: true,
   },
   {
+    product_id: '4',
     title: 'Summer Dress',
     quantity: 3,
     price: 9700,
@@ -37,6 +41,7 @@ export const AllCartProducts: CartProduct[] = [
     selected: true,
   },
   {
+    product_id: '5',
     title: 'Hooded Sweatshirt',
     quantity: 1,
     price: 11000,
