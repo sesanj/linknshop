@@ -13,5 +13,10 @@ import { ProductServiceService } from '../../../../services/product-service.serv
   styleUrl: './product.component.css',
 })
 export class ProductComponent {
+  productService = inject(ProductServiceService);
   @Input({ required: true }) product!: Product;
+
+  clearProductData() {
+    this.productService.clearProductData();
+  }
 }

@@ -1,4 +1,4 @@
-<div class="product" [routerLink]="'/store/product/' + product.product_id">
+<div class="product" [routerLink]="'/store/product/' + product.product_id" (click)="clearProductData()">
   @if(product.image){
   <div class="image">
     <img [src]="product.image[0].path" [alt]="product.image[0].alt">

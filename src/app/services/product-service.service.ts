@@ -32,4 +32,12 @@ export class ProductServiceService {
   setQuantity(quantity: number) {
     this.quantity = quantity;
   }
+
+  clearProductData() {
+    this.size = '';
+    this.color = '';
+    this.quantity = 1;
+
+    console.log('Product Data Cleared');
+  }
 }

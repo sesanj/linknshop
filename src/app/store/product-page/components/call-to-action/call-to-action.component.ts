@@ -52,6 +52,7 @@ export class CallToActionComponent {
     };
 
     this.cartService.addToCart(cartProduct);
+    this.productService.clearProductData();
   }
 
   orderNow() {

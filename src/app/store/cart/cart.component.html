@@ -1,4 +1,7 @@
 <div class="container">
+  @if(totalCartItems() > 0){
+  <p class="counter">You have <span>{{totalCartItems()}}</span> item(s) in your cart</p>
+  }
   <div class="cart">
     <input type="checkbox" [(ngModel)]="cartService.selectAll" (click)="selectAll()">
     <p class="product">Product</p>
@@ -6,11 +9,22 @@
     <p class="total">Sub Total</p>
     <p class="remove">Remove</p>
   </div>
+  @if(totalCartItems() > 0){
   @for(item of cartProducts; track $index){
   <div class="products">
     <app-cart-item [cartItem]="item"></app-cart-item>
   </div>
   }
+
+  }@else {
+  <div class="empty-cart">
+    <img src="emptyCart.png" alt="cart">
+    <h4>Your Cart is <span>Empty</span></h4>
+    <p>Please add some products to your cart to proceed to checkout</p>
+    <button (click)="continueShopping()">Return To Shop</button>
+  </div>
+  }
+
 </div>
 <div class="cart-button">
   <div class="call-to-action">
@@ -19,6 +33,10 @@
       <h1>{{cartTotal < 1000 ? (cartTotal | currency: '₦ ' : 'symbol' : '1.2-2' ) : (cartTotal | currency: '₦ '
           : 'symbol' : '1.0-0' )}}</h1>
     </div>
+    @if(totalCartItems() > 0 && cartTotal > 0){
     <button class="checkout" [routerLink]="'/store/checkout'">Checkout</button>
+    }@else {
+    <button class="disabled">Checkout</button>
+    }
   </div>
 </div>

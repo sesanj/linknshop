@@ -28,7 +28,9 @@ export class ProductPageComponent implements OnInit {
 
   productID: string = '';
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.productService.clearProductData();
+  }
 
   @Input() set productId(productId: string) {
     this.productID = productId;

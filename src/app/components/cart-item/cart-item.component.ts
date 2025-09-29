@@ -30,4 +30,14 @@ export class CartItemComponent {
   removeProduct(product: CartProduct) {
     this.cartService.removeFromCart(product);
   }
+
+  increaseQuantity() {
+    this.cartItem.quantity += 1;
+  }
+
+  decreaseQuantity() {
+    if (this.cartItem.quantity > 1) {
+      this.cartItem.quantity -= 1;
+    }
+  }
 }

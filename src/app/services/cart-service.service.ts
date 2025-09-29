@@ -71,6 +71,10 @@ export class CartServiceService {
         }
       });
 
+      if (cart.length == 0) {
+        this.selectAll = false;
+      }
+
       cart.forEach((item) => {
         this.allProducts.forEach((prod) => {
           if (item.product_id == prod.product_id) {

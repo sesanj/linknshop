@@ -16,7 +16,7 @@ export class ProductInfoComponent {
   productService = inject(ProductServiceService);
 
   selectedSize: string = '';
-  selectedColor: string = 'Here';
+  selectedColor: string = '';
 
   tags: string[] = ['Men', 'Shirt', 'Sweat Shirt', 'Long Sleeve'];
 
