@@ -34,6 +34,7 @@
         <div class="color">
           <h4>Color:</h4>
           <select (change)="selectColor($event)">
+            <option value="Select">Select Color</option>
             @for(color of product.color; track $index){
             <option [value]="color">{{color}}</option>
             }

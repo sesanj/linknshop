@@ -33,6 +33,10 @@ export class CallToActionComponent {
   }
 
   addToCart() {
+    if (!this.productService.checkSelections()) {
+      return;
+    }
+
     let product: Product = this.productService.selectedProduct;
     let image: string = '';
 
@@ -52,12 +56,14 @@ export class CallToActionComponent {
     };
 
     this.cartService.addToCart(cartProduct);
-    this.productService.clearProductData();
+    // this.productService.clearProductData();
   }
 
   orderNow() {
+    if (!this.productService.checkSelections()) {
+      return;
+    }
     this.cartService.orderNow();
-
     this.addToCart();
 
     this.router.navigate(['store/checkout/delivery']);

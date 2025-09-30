@@ -40,4 +40,18 @@ export class ProductServiceService {
 
     console.log('Product Data Cleared');
   }
+
+  checkSelections() {
+    if (this.selectedProduct.color || this.selectedProduct.sizes) {
+      if (!this.color && !this.size) {
+        console.log("Color Not Selected, Can't Proceed");
+        return false;
+      } else if (this.selectedProduct.color && !this.color) {
+        return false;
+      } else if (this.selectedProduct.sizes && !this.size) {
+        return false;
+      }
+    }
+    return true;
+  }
 }

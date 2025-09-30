@@ -27,6 +27,13 @@ export class ProductInfoComponent {
 
   selectColor(value: Event) {
     this.selectedColor = (value.target as HTMLSelectElement).value;
+
+    if (this.selectedColor == 'Select') {
+      this.productService.setColor('');
+      return;
+    }
     this.productService.setColor(this.selectedColor);
+
+    console.log(this.selectedColor);
   }
 }
