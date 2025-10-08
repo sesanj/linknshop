@@ -34,6 +34,7 @@ export class CallToActionComponent {
 
   addToCart() {
     if (!this.productService.checkSelections()) {
+      alert('Please Choose a Color And Size to Proceed');
       return;
     }
 
@@ -56,15 +57,19 @@ export class CallToActionComponent {
     };
 
     this.cartService.addToCart(cartProduct);
+    alert('Product added to Cart');
     // this.productService.clearProductData();
   }
 
   orderNow() {
     if (!this.productService.checkSelections()) {
+      alert('Please Choose a Color And Size to Proceed');
       return;
     }
     this.cartService.orderNow();
     this.addToCart();
+
+    // alert('Product added to Cart');
 
     this.router.navigate(['store/checkout/delivery']);
   }

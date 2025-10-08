@@ -7,18 +7,21 @@
       <div class="method background">
         <div>
           <h1>Delivery Method</h1>
-          <select>
+          <select (change)="selectDeliveryMethod()">
             <option value="Local Delivery">Local Delivery</option>
             <option value="Pick Up">Pick Up</option>
           </select>
         </div>
+        @if(deliveryFee > 0){
         <div>
           <div>
             <img src="checkout/warning.svg" alt="attention icon">
             <p>Delivery in approx. <span>5 Days</span></p>
           </div>
-          <p>Fee: <span>$4,500</span></p>
+
+          <p>Fee: <span>{{deliveryFee | currency: '₦ ' : 'symbol' : '1.0-0' }}</span></p>
         </div>
+        }
       </div>
       <div class="contact background">
         <div class="title">
@@ -28,7 +31,7 @@
         <div>
           <label for="fullName">
             <p>Full Name<span>*</span></p>
-            <input type="text" id="fullName" name="fullName" required>
+            <input type="text" id="fullName" name="fullName" required [(ngModel)]="fullName">
           </label>
 
         </div>
@@ -36,11 +39,11 @@
         <div class="email">
           <label for="email">
             <p>Email Address<span>*</span></p>
-            <input type="text" id="email" name="email" required>
+            <input type="text" id="email" name="email" required [(ngModel)]="email">
           </label>
           <label for="phone">
             <p>Phone Number<span>*</span></p>
-            <input type="text" id="phone" name="phone">
+            <input type="number" id="phone" name="phone" [(ngModel)]="phoneNumber">
           </label>
         </div>
       </div>
@@ -51,30 +54,41 @@
         </div>
         <label for="address">
           <p>House Address<span>*</span></p>
-          <input type="text" id="address" name="address">
+          <input type="text" id="address" name="address" [(ngModel)]="homeAddress">
         </label>
 
         <div class="state">
           <label for="state">
             <p>State<span>*</span></p>
-            <input type="text" id="state" name="state">
+            <input type="text" id="state" name="state" [(ngModel)]="state">
           </label>
           <label for="city">
             <p>City/Town<span>*</span></p>
-            <input type="text" id="city" name="city">
+            <input type="text" id="city" name="city" [(ngModel)]="city">
           </label>
         </div>
         <label for="note">
           <p>Note (Optional)</p>
-          <textarea type="text" id="note" name="note" rows="5" (resize)="false"></textarea>
+          <textarea type="text" id="note" name="note" rows="5" (resize)="false" [(ngModel)]="note"></textarea>
         </label>
+      </div>
+      <div class="coupon background">
+        <h1>Coupon</h1>
+        <div>
+          <input type="text" [(ngModel)]="coupon">
+          <button>Apply</button>
+        </div>
+        <div class="output">
+          <img src="checkout/coupon.svg" alt="coupon icon">
+          <p>Coupon applied: (₦2,500)<span>Remove</span></p>
+        </div>
       </div>
       <div class="payment-method background">
         <div class="title">
           <img src="checkout/payment.svg" alt="card icon">
           <h1>Payment Method</h1>
         </div>
-        <div class="bank" [class.selected-payment]="'bank' == selectedPayment" (click)="selectPayment('bank')">
+        <div class="bank" [class.selected-payment]="'Bank' == selectedPayment" (click)="selectPaymentMethod('Bank')">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
             class="lucide lucide-landmark-icon lucide-landmark">
@@ -91,7 +105,7 @@
             <p>Receive bank details to pay with direct transfer</p>
           </div>
         </div>
-        <div class="card" [class.selected-payment]="'card' == selectedPayment" (click)="selectPayment('card')">
+        <div class="card" [class.selected-payment]="'Card' == selectedPayment" (click)="selectPaymentMethod('Card')">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round"
@@ -107,7 +121,8 @@
     </div>
     <div class="summary">
       <div>
-        <app-order-summary [cartItem]="cart" [button]="'Review'"></app-order-summary>
+        <app-order-summary [cartItem]="cart" [button]="'Review'"
+          (updateDeliveryForm)="updateForm($event)"></app-order-summary>
       </div>
     </div>
   </div>

@@ -3,21 +3,67 @@ import { CheckoutNavComponent } from '../../../components/checkout-nav/checkout-
 import { OrderSummaryComponent } from '../../../components/order-summary/order-summary.component';
 import { CartProduct } from '../../../Models/cart.model';
 import { CartServiceService } from '../../../services/cart-service.service';
+import { FormsModule } from '@angular/forms';
+import { CheckoutServiceService } from '../../../services/checkout-service.service';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-delivery',
   standalone: true,
-  imports: [CheckoutNavComponent, OrderSummaryComponent],
+  imports: [
+    CheckoutNavComponent,
+    OrderSummaryComponent,
+    FormsModule,
+    CurrencyPipe,
+  ],
   templateUrl: './delivery.component.html',
   styleUrl: './delivery.component.css',
 })
 export class DeliveryComponent {
-  selectedPayment: string = 'bank';
+  checkoutService = inject(CheckoutServiceService);
+
+  selectedPayment: 'Bank' | 'Card' = 'Bank';
+  deliveryFee: number = 4500;
+
+  coupon: string = '';
+
+  fullName: string = '';
+  email: string = '';
+  phoneNumber!: number;
+  homeAddress: string = '';
+  city: string = '';
+  state: string = '';
+  note: string = '';
 
   cartService = inject(CartServiceService);
   cart: CartProduct[] = this.cartService.getCartCheckout();
 
-  selectPayment(paymentMethod: string) {
+  updateForm(event: boolean) {
+    console.log('Verified!!!');
+
+    this.checkoutService.setDeliverInfo(
+      this.fullName,
+      this.email,
+      this.phoneNumber,
+      this.homeAddress,
+      this.city,
+      this.state,
+      this.note
+    );
+  }
+
+  selectPaymentMethod(paymentMethod: 'Bank' | 'Card') {
     this.selectedPayment = paymentMethod;
+    this.checkoutService.setPaymentMethod(paymentMethod);
+  }
+
+  selectDeliveryMethod() {
+    if (this.deliveryFee == 4500) {
+      this.deliveryFee = 0;
+      this.checkoutService.setDeliveryFee(this.deliveryFee);
+    } else {
+      this.deliveryFee = 4500;
+      this.checkoutService.setDeliveryFee(this.deliveryFee);
+    }
   }
 }
