@@ -1,0 +1,17 @@
+<div class="header">
+  <div class="title">
+    <img src="store/logo.png" alt="store logo" class="logo">
+    <p>James Fashion Wears</p>
+    <img src="verifiedBadge.svg" alt="Verified Icon">
+  </div>
+  <div class="cart">
+    <div>
+      <p class="price">{{cartTotal < 1000 ? (cartTotal | currency: '₦ ' : 'symbol' : '1.2-2' ) : (cartTotal |
+          currency: '₦ ' : 'symbol' : '1.0-0' )}} </p>
+          <img src="cart.svg" alt="cart icon">
+          <div>
+            <p>{{cartCount()}}</p>
+          </div>
+    </div>
+  </div>
+</div>

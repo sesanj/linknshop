@@ -1,0 +1,55 @@
+<div class="payment">
+  <div class="nav">
+    <app-checkout-nav [nav]="'payment'"></app-checkout-nav>
+  </div>
+  <div class="container">
+    <div class="title">
+      <img src="checkout/bank.svg" alt="edit icon">
+      <h1>Payment Details</h1>
+    </div>
+    <div class="content">
+      <div>
+        <span>Amount</span>
+        <p class="amount">₦52,600 <img src="checkout/copy.svg" alt="copy icon"></p>
+      </div>
+      <div>
+        <span>Bank Name</span>
+        <p>Wema Bank</p>
+      </div>
+      <div>
+        <span>Account Number</span>
+        <p>1234567890 <img src="checkout/copy.svg" alt="copy icon"></p>
+      </div>
+      <div>
+        <span>Account Name</span>
+        <p>Ademola Luke</p>
+      </div>
+      <div>
+        <span>Reference Code</span>
+        <p>LNJ-324TD78T <img src="checkout/copy.svg" alt="copy icon"></p>
+      </div>
+    </div>
+    <div class="button" (click)="paymentCompleted()">
+      <p>I Have Made Payment</p>
+    </div>
+  </div>
+  <div class="container payment-note">
+    <div>
+      <img src="checkout/caution.svg" alt="caution icon">
+      <p>Include your <span>Reference Code</span> in the transfer narration for fastest confirmation.</p>
+    </div>
+    <div>
+      <img src="checkout/checklist.svg" alt="list icon">
+      <p>Transactions are confirmed automatically after your transfer have been made.</p>
+    </div>
+    <div>
+      <img src="checkout/mail.svg" alt="mail icon">
+      <p>You will receive an email confirmation when we confirm your transfer.</p>
+    </div>
+    <div>
+      <img src="checkout/lock.svg" alt="lock icon">
+      <p>LinkNShop keeps your payment safe for 24 hours before paying the seller, giving you time to raise any concerns
+        for a full refund.</p>
+    </div>
+  </div>
+</div>

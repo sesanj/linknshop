@@ -1,0 +1,153 @@
+.container {
+  padding: 100px 20px;
+}
+
+.counter {
+  font-size: 14px;
+  color: grey;
+  margin-bottom: 30px;
+  font-weight: 350;
+
+  span {
+    color: black;
+    font-weight: 500;
+  }
+}
+
+.cart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-bottom: solid 1px rgb(214, 214, 214);
+
+  p {
+    font-size: 14px;
+  }
+
+  input {
+    margin-right: 20px;
+    width: 20px;
+    height: 20px;
+    accent-color: #f43b5d;
+  }
+
+  .product {
+    width: 50%;
+  }
+
+  .quantity {
+    width: 20%;
+  }
+
+  .total {
+    width: 15%;
+  }
+
+  .remove {
+    width: 10%;
+    text-align: right;
+  }
+}
+
+.products {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: solid 1px rgb(214, 214, 214);
+}
+
+.cart-button {
+  position: fixed;
+  bottom: 0;
+  width: 900px;
+  z-index: 10;
+}
+
+.call-to-action {
+  width: 100%;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0px -3px 5px rgba(0, 0, 0, 0.055);
+  background-color: white;
+
+  .disabled {
+    background-color: grey;
+    transform: none;
+    cursor: not-allowed;
+  }
+}
+
+.total-container {
+  width: 40%;
+
+  p {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+button {
+  border: none;
+  width: 60%;
+  height: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 5px;
+  background-color: #f43b5d;
+  color: white;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    transform: scale(0.97);
+    background-color: #f0607a;
+  }
+}
+
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  img {
+    width: 250px;
+    height: 250px;
+    margin: 20px 0px;
+    opacity: 0.6;
+  }
+
+  h4 {
+    font-size: 20px;
+
+    span {
+      color: #f43b5d;
+    }
+  }
+
+  p {
+    margin: 10px 0px 30px 0px;
+    font-weight: 350;
+    color: grey;
+    font-size: 14px;
+  }
+
+  button {
+    width: fit-content;
+    height: 40px;
+    padding: 0px 25px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .cart-button {
+    width: auto;
+    right: 0;
+    left: 25%;
+  }
+}

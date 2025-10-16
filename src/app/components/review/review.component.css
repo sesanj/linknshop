@@ -1,0 +1,184 @@
+.container {
+  h1 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .nav {
+    position: sticky;
+    padding: 25px 0px 50px 0px;
+    top: 60px;
+    display: flex;
+    width: 100%;
+    gap: 30px;
+    z-index: 1;
+    background-color: white;
+
+    div {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      background-color: #ededed;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: rgb(59, 59, 59);
+      transition: 0.2s ease-in-out;
+      cursor: pointer;
+      box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.244);
+
+      &:hover {
+        background-color: #f43b5d;
+        color: white;
+      }
+
+      svg {
+        width: 16px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .count {
+    position: absolute;
+    bottom: 14px;
+    font-size: 13px;
+  }
+}
+
+.reviews {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  .review {
+    width: 60%;
+    background-color: #f8f8f8;
+    padding: 20px 16px;
+    border-radius: 16px;
+
+    .header {
+      display: flex;
+      position: relative;
+      gap: 10px;
+      margin-bottom: 14px;
+
+      h3 {
+        font-size: 14px;
+        font-weight: 600;
+
+        .city {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  .badge {
+    background-color: #299740;
+    color: white;
+    padding: 4px 10px;
+    font-size: 8px;
+    border-radius: 20px;
+    margin-left: 10px;
+  }
+
+  .userIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rating {
+    width: 80px;
+  }
+
+  .date {
+    font-size: 13px;
+    position: absolute;
+    right: 0;
+  }
+  .text {
+    font-size: 13px;
+    font-weight: 300;
+  }
+}
+
+.active {
+  background-color: #f43b5d !important;
+  color: white !important;
+  transform: scale(0.95);
+}
+
+.filter-section {
+  margin-bottom: 50px;
+  p:first-child {
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      svg {
+        width: 22px;
+      }
+
+      .checkbox {
+        width: 20px;
+        height: 20px;
+      }
+
+      progress {
+        width: 85%;
+        height: 6px;
+        appearance: none;
+
+        /* Style for the empty background */
+        &::-webkit-progress-bar {
+          background-color: #d9d9d9; /* empty bar background */
+          border-radius: 8px;
+        }
+
+        /* Style for the filled part */
+        &::-webkit-progress-value {
+          background-color: #9d9d9d; /* filled bar color */
+          border-radius: 10px;
+        }
+      }
+
+      input + p,
+      p:last-child {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.activeFilter {
+  color: #f43b5d;
+  .checkbox {
+    accent-color: #f43b5d;
+  }
+
+  progress {
+    &::-webkit-progress-value {
+      background-color: #f43b5d !important;
+    }
+  }
+
+  svg {
+    fill: #f43b5d;
+  }
+}

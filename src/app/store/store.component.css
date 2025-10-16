@@ -1,0 +1,35 @@
+.store {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  /* height: 100vh; */
+
+  .sideBar {
+    width: 300px;
+    position: fixed;
+  }
+
+  .content {
+    width: 900px;
+    min-height: 100vh;
+    border-right: solid 1px #f2f2f2;
+    border-left: solid 1px #f2f2f2;
+    position: relative;
+    left: 300px;
+    box-sizing: content-box;
+  }
+}
+
+@media (max-width: 1200px) {
+  .store {
+    .sideBar {
+      width: 25%;
+    }
+
+    .content {
+      width: 75%;
+      left: 25%;
+    }
+  }
+}
