@@ -13,15 +13,21 @@ import { CheckoutServiceService } from '../../services/checkout-service.service'
   styleUrl: './order-summary.component.css',
 })
 export class OrderSummaryComponent {
-  @Input({ required: true }) cartItem!: CartProduct[];
+  cartProducts: CartProduct[] = [];
   cartService = inject(CartServiceService);
   checkoutService = inject(CheckoutServiceService);
+
+  discount: number = 5000;
 
   @Input({ required: true }) button!: 'Pay' | 'Review';
 
   @Output() updateDeliveryForm = new EventEmitter<boolean>();
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.cartProducts = this.cartService.cartitems.filter(
+      (item) => item.selected
+    );
+  }
 
   reviewOrder() {
     this.updateDeliveryForm.emit(true);
@@ -34,7 +40,21 @@ export class OrderSummaryComponent {
     }
   }
 
+  get deliveryFee() {
+    return this.checkoutService.deliveryFee;
+  }
+
   payNow() {
     this.router.navigate(['/store/checkout/payment']);
+  }
+
+  get cartTotal() {
+    let total = 0;
+
+    this.cartProducts.forEach((item) => {
+      item.selected ? (total += item.price * item.quantity) : 0;
+    });
+
+    return total;
   }
 }

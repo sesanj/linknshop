@@ -2,39 +2,40 @@
   <div class="nav">
     <app-checkout-nav [nav]="'review'"></app-checkout-nav>
   </div>
-  <!-- <div class="header">
-    <h1>Final Review</h1>
-    <p>Please confirm your details and order before making payment</p>
-  </div> -->
   <div class="main">
     <div class="review">
       <div class="container">
         <div class="title">
           <h1>Delivery Information</h1>
-          <div>
+          <div (click)="edit()">
             <p>Edit</p>
             <img src="checkout/edit.svg" alt="edit icon">
           </div>
         </div>
         <div class="content">
-          <p><span>Full Name</span>Michael Adewale</p>
+          <p><span>Full Name</span>{{deliveryInfo.fullName}}</p>
           <div class="contact">
-            <p><span>Email Address</span>Michaela&commat;gmail.com</p>
-            <p><span>Phone Number</span>08074372649</p>
+            <p><span>Email Address</span>{{deliveryInfo.email}}</p>
+            <p><span>Phone Number</span>{{deliveryInfo.phoneNumber}}</p>
           </div>
-          <p><span>Delivery Address</span>763 Ajah street off Lekki Phase 1, Ijeja, Lagos</p>
-          <p><span>Note</span>Please give me a call when you get here</p>
+          <p><span>Delivery Address</span>{{deliveryInfo.homeAddress + ", " + deliveryInfo.city + ", " +
+            deliveryInfo.state}}</p>
+          @if(deliveryInfo.note){
+          <p><span>Note</span>{{deliveryInfo.note}}</p>
+          }
+
         </div>
       </div>
       <div class="container">
         <div class="title">
           <h1>Payment Method</h1>
-          <div>
+          <div (click)="edit()">
             <p>Edit</p>
             <img src="checkout/edit.svg" alt="edit icon">
           </div>
         </div>
         <div class="payment">
+          @if(deliveryInfo.paymentMethod == "Bank"){
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
             class="lucide lucide-landmark-icon lucide-landmark">
@@ -50,12 +51,23 @@
             <h3>Bank Transfer</h3>
             <p>Receive bank details to pay with direct transfer</p>
           </div>
+          }@else if (deliveryInfo.paymentMethod == "Card") {
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+          </svg>
+          <div>
+            <h3>Card Payment</h3>
+            <p>Pay instantly with your debit/credit card</p>
+          </div>
+          }
         </div>
       </div>
     </div>
     <div class="summary">
       <div>
-        <app-order-summary [cartItem]="cart" [button]="'Pay'"></app-order-summary>
+        <app-order-summary [button]="'Pay'"></app-order-summary>
       </div>
     </div>
   </div>

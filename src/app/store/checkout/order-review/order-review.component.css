@@ -3,22 +3,6 @@
   min-height: 100vh;
 }
 
-/* .header {
-  margin: 50px 0px;
-  text-align: center;
-
-  h1 {
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
-
-  p {
-    font-size: 14px;
-    font-weight: 350;
-  }
-} */
-
 .main {
   padding: 0px 20px 50px 20px;
   margin-top: 50px;
@@ -112,6 +96,7 @@
     display: flex;
     align-items: center;
     color: #444142;
+    cursor: pointer;
 
     p {
       font-size: 14px;

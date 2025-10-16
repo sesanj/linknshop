@@ -17,6 +17,8 @@ export class CallToActionComponent {
   productService = inject(ProductServiceService);
   cartService = inject(CartServiceService);
 
+  product!: CartProduct;
+
   constructor(private router: Router) {}
 
   quantity: number = 1;
@@ -57,7 +59,7 @@ export class CallToActionComponent {
     };
 
     this.cartService.addToCart(cartProduct);
-    alert('Product added to Cart');
+    this.product = cartProduct;
     // this.productService.clearProductData();
   }
 
@@ -66,8 +68,10 @@ export class CallToActionComponent {
       alert('Please Choose a Color And Size to Proceed');
       return;
     }
-    this.cartService.orderNow();
+
     this.addToCart();
+
+    this.cartService.orderNow(this.product);
 
     // alert('Product added to Cart');
 

@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
+import { DeliveryAddress } from '../Models/checkout.model';
 
 @Injectable({
   providedIn: 'root',
@@ -8,6 +9,8 @@ export class CheckoutServiceService {
   coupon: string = '';
   deliveryFee: number = 4500;
 
+  userAddress!: DeliveryAddress;
+
   fullName: string = '';
   email: string = '';
   phoneNumber!: number;
@@ -15,6 +18,16 @@ export class CheckoutServiceService {
   city: string = '';
   state: string = '';
   note: string = '';
+
+  constructor() {
+    this.userAddress = this.getAddressFromLocalStorage();
+    console.log('Address Is: ', this.userAddress);
+  }
+
+  // ngOnInit() {
+  //   this.userAddress = this.getAddressFromLocalStorage();
+  //   console.log('Address Is: ', this.userAddress);
+  // }
 
   setDeliverInfo(
     name: string,
@@ -46,6 +59,7 @@ export class CheckoutServiceService {
       return false;
     } else {
       this.printFormInfo();
+      this.saveAddressToLocalStorage();
       return true;
     }
   }
@@ -56,6 +70,35 @@ export class CheckoutServiceService {
 
   setPaymentMethod(method: 'Bank' | 'Card') {
     this.paymentMethod = method;
+  }
+
+  saveAddressToLocalStorage() {
+    let deliveryInfo: DeliveryAddress = {
+      fullName: this.fullName,
+      email: this.email,
+      phoneNumber: this.phoneNumber,
+      homeAddress: this.homeAddress,
+      city: this.city,
+      state: this.state,
+      note: this.note,
+      paymentMethod: this.paymentMethod,
+    };
+
+    if (deliveryInfo) {
+      localStorage.setItem('LNK-DeliveryAddress', JSON.stringify(deliveryInfo));
+      this.userAddress = deliveryInfo;
+      console.log('Address Saved To Local Storage');
+    } else {
+      console.log("Invalid delivery info, couldn't save data");
+    }
+  }
+
+  getAddressFromLocalStorage() {
+    let deliveryInfo = localStorage.getItem('LNK-DeliveryAddress');
+
+    if (deliveryInfo) {
+      return JSON.parse(deliveryInfo);
+    }
   }
 
   printFormInfo() {

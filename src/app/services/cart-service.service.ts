@@ -1,7 +1,5 @@
 import { Injectable, OnInit } from '@angular/core';
-import { AllCartProducts } from '../Data/cartData';
 import { CartLocalStorage, CartProduct } from '../Models/cart.model';
-import { Product, Image } from '../Models/product.model';
 import { AllProducts } from '../Data/productData';
 
 @Injectable({
@@ -30,8 +28,20 @@ export class CartServiceService {
     this.saveToLocalStorage();
   }
 
-  orderNow() {
-    this.cartitems.forEach((item) => (item.selected = false));
+  orderNow(product: CartProduct) {
+    this.cartitems.forEach((item) => {
+      if (
+        item.product_id == product.product_id &&
+        item.color == product.color &&
+        item.size == product.size
+      ) {
+        item.selected = true;
+        item.quantity = product.quantity;
+      } else {
+        item.selected = false;
+      }
+    });
+
     this.selectAll = false;
     this.saveToLocalStorage();
   }
@@ -41,17 +51,32 @@ export class CartServiceService {
   }
 
   addToCart(product: CartProduct) {
-    this.cartitems.push(product);
+    let productMatch = false;
+    this.cartitems.forEach((item) => {
+      if (
+        item.product_id == product.product_id &&
+        item.color == product.color &&
+        item.size == product.size
+      ) {
+        item.quantity += product.quantity;
+        productMatch = true;
+      }
+    });
 
-    console.log('Added To Cart');
+    if (productMatch) {
+      alert('Added To Cart');
+      return;
+    }
+
+    alert('Added To Cart');
+
+    this.cartitems.push(product);
 
     this.saveToLocalStorage();
   }
 
   removeFromCart(product: CartProduct) {
-    let index: number = this.cartitems.findIndex(
-      (item) => product.product_id == item.product_id
-    );
+    let index: number = this.cartitems.findIndex((item) => product === item);
 
     this.cartitems.splice(index, 1);
     this.saveToLocalStorage();
