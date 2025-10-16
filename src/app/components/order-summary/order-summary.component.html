@@ -1,0 +1,62 @@
+<div class="order-summary">
+  <div class="header">
+    <p class="items">Items</p>
+    <p class="price">Price</p>
+    <p class="qty">Qty</p>
+  </div>
+  @for(cartItem of cartProducts; track $index){
+  <div class="container">
+    <div class="product-info">
+      <img [src]="cartItem.image" alt="product image">
+      <div>
+        <h1>{{cartItem.title}}</h1>
+
+        <div class="data">
+          @if(cartItem.color){
+          <p>Color: <span>{{cartItem.color}}</span></p>
+          }
+          @if(cartItem.size){
+          <p>Color: <span>{{cartItem.size}}</span></p>
+          }
+
+        </div>
+
+      </div>
+    </div>
+    <div class="total">
+      <h3>{{cartItem.price | currency: '₦' : 'symbol' : '1.0-0' }}</h3>
+    </div>
+    <div class="quantity">
+      <p>{{cartItem.quantity}}</p>
+    </div>
+  </div>
+
+  }
+</div>
+<div class="cta">
+  <div class="price">
+    <p>Product Total: <span>{{cartTotal | currency: '₦' : 'symbol' : '1.0-0'}}</span></p>
+    <p>Delivery Fee: <span>{{deliveryFee | currency: '₦' : 'symbol' : '1.0-0'}}</span></p>
+    <p>Discount: <span>- {{discount | currency: '₦' : 'symbol' : '1.0-0'}} </span></p>
+  </div>
+  <div class="sub-total">
+    <p>Total: <span>{{cartTotal + deliveryFee - discount | currency: '₦' : 'symbol' : '1.0-0' }}</span></p>
+  </div>
+
+  @if(button == "Review"){
+  <button (click)="reviewOrder()">Review Your Order</button>
+
+  }@else if(button == "Pay"){
+  <div class="pay-now">
+    <button (click)="payNow()">Pay Now
+      <div>
+        <img src="checkout/secureLock.svg" alt="">
+        <p>Secured Payment</p>
+      </div>
+
+    </button>
+  </div>
+
+  }
+
+</div>

@@ -1,0 +1,23 @@
+.container {
+  padding: 100px 20px;
+}
+
+.total-rating {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: solid 1px #d9d9d9;
+
+  h1 {
+    font-size: 50px;
+    font-weight: 700;
+
+    span {
+      font-size: 40px;
+      font-weight: 800;
+    }
+  }
+  img {
+    width: 140px;
+    margin-left: -5px;
+  }
+}

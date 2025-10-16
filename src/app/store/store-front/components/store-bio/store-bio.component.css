@@ -1,0 +1,97 @@
+.storeBio {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px 20px 30px 20px;
+  border-bottom: solid 1px #e4e3e3;
+
+  a {
+    position: absolute;
+    text-decoration: none;
+    color: black;
+    border-radius: 5px;
+    border: solid 1px grey;
+    padding: 6px 12px;
+    right: 20px;
+    top: 20px;
+    font-size: 13px;
+  }
+}
+
+.logo {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  padding: 5px;
+  border: solid 5px rgb(233, 233, 233);
+  border-radius: 16px;
+  background-color: rgb(255, 255, 255);
+  top: -50%;
+
+  img {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  div {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    top: -12%;
+    right: 0;
+    left: 0;
+
+    p {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 5px;
+      color: white;
+      background-color: #034194;
+      width: fit-content;
+    }
+  }
+}
+
+.name {
+  margin-top: 60px;
+  display: flex;
+  text-align: center;
+  gap: 5px;
+  font-weight: 600;
+
+  p {
+    font-size: 20px;
+  }
+
+  img {
+    width: 20px;
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 50px;
+  margin-top: 14px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    img {
+      width: 20px;
+    }
+
+    p {
+      color: black;
+      font-size: 15px;
+      font-weight: 300;
+    }
+  }
+
+  span {
+    font-weight: 600;
+    color: black;
+  }
+}

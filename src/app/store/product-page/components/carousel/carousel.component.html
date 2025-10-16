@@ -1,0 +1,18 @@
+<div class="container">
+  <h1>Customers also Bought These</h1>
+  <p>These items were frequently bought together by other shoppers.</p>
+  <div class="products">
+    <div [style.transform]="translation">
+      @for(item of products; track $index){
+      <span>
+        <app-product [product]="item"></app-product>
+      </span>
+      }
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button (click)="previous()">&#10094;</button>
+    <button (click)="next()">&#10095;</button>
+  </div>
+</div>

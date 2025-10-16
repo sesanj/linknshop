@@ -1,0 +1,17 @@
+.featuredProducts {
+  padding: 20px;
+
+  .title {
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-weight: 500;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+  }
+}

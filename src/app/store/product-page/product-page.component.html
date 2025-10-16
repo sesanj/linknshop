@@ -1,0 +1,12 @@
+<div class="product-page">
+  <app-product-info [product]="product"></app-product-info>
+  <div class="related-products">
+    <app-carousel></app-carousel>
+  </div>
+  <div class="reviews">
+    <app-review [reviews]="allReviews" [displayFilter]="false" [title]="'Product Reviews:'"></app-review>
+  </div>
+</div>
+<div class="product-button">
+  <app-call-to-action></app-call-to-action>
+</div>

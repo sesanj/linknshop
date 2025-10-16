@@ -1,0 +1,35 @@
+<div class="container" [class.unselected]="cartItem.selected == false">
+  <div class="checkbox">
+    <label class="custom-checkbox">
+      <input type="checkbox" [checked]="cartItem.selected" (click)="select()" />
+      <span class="checkmark"></span>
+    </label>
+  </div>
+  <div class="product-info">
+    <img [src]="cartItem.image" alt="product image">
+    <div>
+      <h1>{{cartItem.title}}</h1>
+      <div class="data">
+        @if(cartItem.color){
+        <p>Color: <span>{{cartItem.color}}</span></p>
+        }
+        @if(cartItem.size){
+        <p>Size: <span>{{cartItem.size}}</span></p>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="quantity">
+    <div><span (click)="decreaseQuantity()">-</span>
+      <p>{{cartItem.quantity}}</p><span (click)="increaseQuantity()">+</span>
+    </div>
+  </div>
+  <div class="total">
+    <h3>{{cartItem.price * cartItem.quantity| currency: '₦' : 'symbol' : '1.0-0' }}</h3>
+    <p>{{cartItem.price | currency: '₦' : 'symbol' : '1.0-0' }} * {{cartItem.quantity}} = {{cartItem.price *
+      cartItem.quantity | currency: '₦' : 'symbol' : '1.0-0' }}</p>
+  </div>
+  <div class="remove">
+    <img src="bin.svg" alt="bin icon" (click)="removeProduct(cartItem)">
+  </div>
+</div>
